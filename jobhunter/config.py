@@ -106,6 +106,8 @@ def database_target() -> str | Path:
 
         scheme, _, rest = base.partition("://")
         user, _, host = rest.partition("@")
+        if app_user := os.environ.get("SUPABASE_DB_USER"):  # pooler logins are "<role>.<project ref>"
+            user = f"{app_user}.{user.partition('.')[2]}" if "." in user else app_user
         ca = CONFIG_DIR / "supabase-ca.crt"  # Dashboard > Database > SSL configuration > Download certificate
         tls = f"sslmode=verify-full&sslrootcert={quote(str(ca))}" if ca.exists() else "sslmode=require"
         return f"{scheme}://{user}:{quote(password, safe='')}@{host}?{tls}"

@@ -1,9 +1,10 @@
+# Copy to config/profile.yaml (gitignored) and fill in.
 # Candidate profile and pipeline settings.
 
 candidate:
   full_name: Jenia Petrusenko
-  email: medvijenia@gmail.com
-  phone: "+972 54-254-9804"
+  email: you@example.com
+  phone: "+972 5X-XXX-XXXX"
   home_city: Be'er Sheva
   years_experience: 5
 
@@ -49,7 +50,7 @@ scoring:
   digest_min: 60
   strong_min: 80
 
-# Jobs scoring at or above min_fit are approved and submitted by the daily /job-hunt run without
+# Jobs scoring at or above min_fit are approved and submitted by the daily `/job:scan now --apply` run without
 # waiting for you. LinkedIn Easy Apply jobs are never auto-approved. Everything below min_fit waits in the digest.
 auto_apply:
   enabled: true
