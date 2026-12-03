@@ -1,0 +1,22 @@
+# Companies the pipeline must never apply to (former employers).
+# Matching normalizes names (case, punctuation, suffixes like Ltd/Inc/Tech/Technologies) and then uses
+# exact match, prefix match (aliases of 5+ chars) or a fuzzy ratio of 90 or more.
+companies:
+  - name: AudioCodes
+    aliases: [AudioCodes, Audio Codes, Audiocodes Ltd]
+    hebrew_aliases: [אודיוקודס, אודיו קודס]
+    domains: [audiocodes.com]
+  - name: Alefy
+    aliases: [Alefy, Alefy Tech, Alefy Technologies]
+    hebrew_aliases: [אלפי טק]
+    domains: []   # add Alefy's web domain here, e.g. alefy.com
+
+# Recruiting/staffing agencies. If one of these posts a job whose description names an excluded company,
+# that job is excluded too.
+agency_patterns:
+  - 'gotfriends|גוטפרנדס'
+  - 'ethosia|אתוסיה'
+  - 'nisha|נישה'
+  - 'sqlink|אס קיו לינק'
+  - 'experis|manpower|adecco|hunter|recruit|staffing|השמה|גיוס'
+  - 'matrix|elad systems|one1|jobinfo|ewave|infinity labs'

@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# runtime state, caches, screenshots, logs
+data/
+
+# Playwright persistent browser profile (holds LinkedIn session cookies)
+.browser-profile/
+
+# personal answers used to fill forms (see config/answers.example.yaml)
+config/answers.yaml
+.env
+.env.**
+
+# Supabase CLI link state
+supabase/.temp/

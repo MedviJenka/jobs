@@ -1,0 +1,61 @@
+# Candidate profile and pipeline settings.
+
+candidate:
+  full_name: Jenia Petrusenko
+  email: medvijenia@gmail.com
+  phone: "+972 54-254-9804"
+  home_city: Be'er Sheva
+  years_experience: 5
+
+github:
+  user: MedviJenka
+  include_forks: false
+  readme_chars: 900
+  # Private repo names that are ordinary words. They are skipped by the cover-note leak check
+  # so phrases like "market trends" are allowed. Every other private repo name is blocked.
+  leak_check_ignore: [trends, todo]
+
+# Supabase connection (no secrets here; the password is SUPABASE_DB_PASSWORD in .env).
+database:
+  pooler_url: postgresql://postgres.gxvqjuizyrbgeneeosgl@aws-1-ap-northeast-1.pooler.supabase.com:5432/postgres
+
+# CV variant -> PDF (relative to the project root). Applications always use one of these files as-is.
+cvs:
+  ai: cvs/Jenia_Petrusenko_Agentic_AI_Engineer_Professional.pdf
+  fde: cvs/Jenia_Petrusenko_FDE_Engineer_CV.pdf
+  devops: cvs/Jenia_Petrusenko_DevOps_Engineer_CV.pdf
+  sdet: cvs/Jenia_Petrusenko_Senior_Automation_Engineer_SDET.pdf
+  uav: cvs/Jenia_Petrusenko_UAV_Flight_Test_Automation_CV.pdf
+
+sources:
+  techmap:
+    repo: https://github.com/mluggy/techmap.git
+    raw_base: https://raw.githubusercontent.com/mluggy/techmap/main/jobs
+    categories: [devops, qa, software, data-science, security, hardware]
+  ats_boards: true          # Comeet / Greenhouse / Lever boards of techmap companies
+  http_workers: 6
+  user_agent: "jobhunter/0.1 (personal job search)"
+
+limits:
+  linkedin_page_views_per_run: 40
+  linkedin_wait_seconds: [8, 20]
+  score_batch_per_run: 40
+  apply_per_run: 15
+  max_apps_per_company_30d: 2
+  dedup_days: 30
+  close_after_unseen_days: 3
+
+scoring:
+  digest_min: 60
+  strong_min: 80
+
+# Jobs scoring at or above min_fit are approved and submitted by the daily /job-hunt run without
+# waiting for you. LinkedIn Easy Apply jobs are never auto-approved. Everything below min_fit waits in the digest.
+auto_apply:
+  enabled: true
+  min_fit: 85
+  max_per_day: 10
+
+location:
+  # Hebrew and English spellings. Jobs here (or remote) get a small pre-rank bonus; nothing is excluded by city.
+  south_cities: [באר שבע, Beer Sheva, Be'er Sheva, Beersheba, אשקלון, Ashkelon, אשדוד, Ashdod, קריית גת, Kiryat Gat, ירוחם, דימונה, אופקים, נתיבות, שדרות, עומר, Omer]

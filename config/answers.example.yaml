@@ -1,0 +1,65 @@
+# Answers used to fill application forms. Copy to config/answers.yaml (gitignored) and fill in.
+# RULE: null means unknown. If a required form question has no answer here, /job-apply marks the job
+# needs_input and moves on. It never guesses. Add the answer here and the next run retries the job.
+
+identity:
+  first_name: Jenia
+  last_name: Petrusenko
+  full_name: Jenia Petrusenko
+  email: medvijenia@gmail.com
+  phone: "+972542549804"
+  phone_local: "054-254-9804"
+  city: Be'er Sheva
+  country: Israel
+  gender: null                      # only if a form requires it; null = choose "prefer not to say" when offered
+
+links:
+  linkedin: null                    # e.g. https://www.linkedin.com/in/...
+  github: https://github.com/MedviJenka
+  portfolio: null
+
+work:
+  years_experience_total: 5
+  years_python: 5
+  years_test_automation: 5
+  current_title: null
+  current_employer: null
+  currently_employed: null
+  notice_period: null               # e.g. "30 days" / "immediate"
+  earliest_start_date: null
+  expected_salary_ils_monthly: null # number, or "prefer not to say"
+  open_to_hybrid: true
+  open_to_onsite: true
+  open_to_remote: true
+  willing_to_relocate: null
+
+eligibility:
+  authorized_to_work_in_israel: null
+  requires_visa_sponsorship: null
+  military_service: null
+  security_clearance: null          # current clearance level, if any
+  open_to_security_clearance_roles: null
+
+languages:                          # list each language with a level
+  Hebrew: null
+  English: null
+  Russian: null
+
+education:
+  - Bar-Ilan University, DevSecOps Program, 2023-2024
+  - SV College, QA & Test Automation, 2021
+  - CAA Aviation Academy, Instrument-Rated Private Pilot, 2018-2021
+
+consent:
+  privacy_policy: true              # required to submit any application
+  talent_pool: true
+  marketing_emails: false
+  sms: false
+
+defaults:
+  how_did_you_hear_linkedin: LinkedIn
+  how_did_you_hear_other: Company website
+  voluntary_self_identification: Prefer not to say   # EEO-style optional questions
+
+# Free-form answers to questions forms ask often. Add more as they come up (key = short question).
+custom: {}

@@ -1,0 +1,70 @@
+# Role families: what to look for and which CV goes with each.
+# Title matching is case-insensitive regex. `rules` are tried in order and the first match wins.
+# Claude can still change the family and CV when it scores a job against the full description.
+
+families:
+  ai_agent:        {priority: 1.00, cv: ai,     label: "AI / agentic engineer"}
+  fde_solutions:   {priority: 0.95, cv: fde,    label: "Forward-deployed / solutions engineer"}
+  qa_sdet:         {priority: 0.90, cv: sdet,   label: "Test automation / SDET / QA"}
+  devops_platform: {priority: 0.90, cv: devops, label: "DevOps / platform / SRE"}
+  devex_tools:     {priority: 0.85, cv: ai,     label: "Developer productivity / internal tools"}
+  uav_aero:        {priority: 0.80, cv: uav,    label: "UAV / aerospace test & integration"}
+  python_backend:  {priority: 0.60, cv: ai,     label: "Python backend / full-stack"}
+
+rules:
+  - family: uav_aero
+    pattern: '\buavs?\b|\buas\b|\bdrones?\b|unmanned|flight[- ]test|flight software|avionics|aerospace|aviation|autonomy|autonomous (systems|flight)|\bgnc\b|רחפן|רחפנים|כטב"?ם'
+  - family: fde_solutions
+    pattern: 'forward[- ]?deployed|\bfde\b|solutions? (engineer|architect)|ai deployment|deployment engineer|implementation engineer|integrations? engineer|customer engineer|field (application )?engineer|pre[- ]?sales engineer|\bsales engineer|technical (consultant|account engineer)|professional services engineer'
+  - family: ai_agent
+    pattern: '\bai[- ]?(engineer|developer|automation|agents?|solutions?|platform|infrastructure|software|backend|product|applications?|integration)\b|agentic|\bagents? engineer|\bllms?\b|gen[- ]?ai|generative|applied (ai|ml)|machine learning engineer|\bml (engineer|platform)|mlops|llmops|prompt engineer|nlp engineer|conversational ai'
+  - family: qa_sdet
+    pattern: '\bqa\b|quality (assurance|engineer)|\bsdet\b|software (engineer|developer) in test|test(ing)? automation|automation (qa|test|testing)|\btest(ing)? (engineer|developer|infra)|\bautomation (engineer|developer)\b|software validation|evaluation engineer|\bevals?\b|בודק|בודקת|אוטומציה'
+  - family: devops_platform
+    pattern: 'devops|devsecops|\bsre\b|site reliability|platform engineer|infrastructure engineer|\binfra engineer|cloud (engineer|architect)|release engineer|build engineer|\bci/?cd\b|kubernetes|\bk8s\b|production engineer|reliability engineer'
+  - family: devex_tools
+    pattern: 'developer (productivity|experience)|\bdevex\b|engineering productivity|internal tools|tooling engineer|developer tools|\brpa\b'
+  - family: ai_agent
+    pattern: '\b(ai|ml)\b'
+  - family: python_backend
+    pattern: 'python|fastapi|django|back[- ]?end|full[- ]?stack|server[- ]side'
+  # Generic titles are kept only when the description mentions Python. They are checked when the description arrives.
+  - family: python_backend
+    pattern: '\bsoftware (engineer|developer)\b|\bsoftware engineering\b'
+    requires_description: '\bpython\b|fastapi|django|flask'
+
+# Dropped for every family.
+exclude_always:
+  - '\b(intern|internship|student|סטודנט|סטודנטית|freelancer?)\b'
+  - 'fp&a|fp and a|\bfinancial\b|\bbookkeep|\bpayroll\b|\btax\b|\baudit(or)?\b|\bprocurement\b|\bbuyer\b|\bspecialist\b'
+  - '\b(director|vp|vice president|head of|chief|cto|cio|ciso)\b'
+  - '\bmanager\b|\b(team|group) lead(er)?\b|ראש צוות'
+  - '\b(account (executive|manager)|sales (manager|representative|rep|director|development)|business development|sdr|bdr|marketing|recruit(er|ing|ment)|talent|human resources|legal|counsel|finance|accountant|controller|payroll|designer|product manager|project manager|program manager|customer success manager|support representative|technical writer|copywriter)\b'
+  - '\b(data scientist|research(er)?|phd|algorithms? (engineer|developer|researcher)|scientist)\b'
+  - '^(senior |sr\.? |junior |jr\.? |lead |staff )?(java|\.net|c#|c\+\+|ios|android|php|ruby|scala|golang|go|rust|kotlin|swift|angular|react|frontend|front[- ]end|mobile|ui) (developer|engineer)\b'
+  - '\b(network engineer|noc|help ?desk|it support|system administrator|sysadmin|dba|database administrator)\b'
+  - '\b(video|editor|content|creator|creative|motion graphics|animator|illustrator|community|social media)\b'
+
+# Hardware and chip roles. Dropped unless the job matched uav_aero.
+exclude_tech:
+  - '\b(embedded|firmware|fpga|asic|rtl|analog|rf|silicon|chip|vlsi|soc|hardware design|board design|pcb|mechanical|electrical|layout|optic(s|al)|physicist|dsp|post[- ]silicon|pre[- ]silicon|verification)\b'
+
+levels:
+  drop: [Student, Manager, Executive]   # techmap "level" column
+  junior_pattern: '\b(junior|jr\.?|entry[- ]level|graduate)\b'
+  junior_penalty: 0.15
+
+# Pre-rank boosts for title keywords. The pre-rank only orders jobs for description fetching and scoring.
+prerank_keywords:
+  python: 0.05
+  automation: 0.04
+  agent: 0.05
+  llm: 0.05
+  playwright: 0.05
+  devops: 0.03
+  platform: 0.02
+  kubernetes: 0.03
+  fastapi: 0.05
+  crewai: 0.05
+  sdet: 0.04
+  forward: 0.04

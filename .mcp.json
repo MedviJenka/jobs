@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "type": "stdio",
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "@playwright/mcp@0.0.86",
+        "--browser",
+        "chrome",
+        "--user-data-dir",
+        "C:/Users/medvi/Downloads/cv/.browser-profile",
+        "--output-dir",
+        "C:/Users/medvi/Downloads/cv/data/screens"
+      ],
+      "env": {}
+    }
+  }
+}

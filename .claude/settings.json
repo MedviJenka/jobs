@@ -1,0 +1,22 @@
+{
+  "enabledMcpjsonServers": [
+    "playwright"
+  ],
+  "permissions": {
+    "allow": [
+      "Bash(uv run jobhunter:*)",
+      "Bash(uv run pytest:*)",
+      "Read(./data/**)",
+      "Read(./config/**)",
+      "Read(./.claude/commands/**)",
+      "Edit(./data/tmp/**)",
+      "mcp__playwright"
+    ],
+    "deny": [
+      "Edit(./config/exclusions.yaml)",
+      "mcp__playwright__browser_run_code_unsafe",
+      "Read(./.env)",
+      "Read(./.env.*)"
+    ]
+  }
+}
