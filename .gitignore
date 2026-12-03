@@ -19,5 +19,6 @@ supabase/.temp/
 supabase.crt
 
 # personal: CV PDFs and contact details (see config/profile.example.yaml)
-cvs/
+cvs/*
+!cvs/put_csv_here.pdf
 config/profile.yaml
