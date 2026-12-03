@@ -16,3 +16,8 @@ config/answers.yaml
 
 # Supabase CLI link state
 supabase/.temp/
+supabase.crt
+
+# personal: CV PDFs and contact details (see config/profile.example.yaml)
+cvs/
+config/profile.yaml

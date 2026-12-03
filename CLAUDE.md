@@ -9,12 +9,13 @@ judgment (scoring, cover notes) and the browser.
 LinkedIn pages read in the browser → Claude scores → `digest` → `auto-approve` (fit ≥ 85) and/or Jenia's
 `approve` → `/job-apply` submits → `mark applied` with screenshots.
 
-- `/job-hunt`: the daily run (also scheduled via `scripts/daily.ps1`).
-- `/job:scan [now|daily [HH:MM]|off|status] [--no-linkedin] [--apply]`: scan on demand, or schedule/stop the daily run.
+- `/job:scan [now|daily [HH:MM]|off|status] [--no-linkedin] [--apply]`: scan on demand, or schedule/stop the daily run
+  (`scripts/daily.ps1` runs `/job:scan now --apply`).
 - `/job-apply [--dry-run] [ids]`: submit approved jobs.
 - Digest: `data/digests/<date>.md`. Profile: `data/profile.md`. Screenshots: `data/screens/`. CVs: `cvs/`.
 - State: **Supabase Postgres** (project `jobs`, schema in `supabase/migrations/`). Credentials come from `.env`
-  (`SUPABASE_DB_PASSWORD` or `SUPABASE_DB_URL` for the app; `SUPABASE_URL` + `SUPABASE_SECRET_KEY` for the one-off
+  (`SUPABASE_DB_USER=jobhunter_app` + `SUPABASE_DB_PASSWORD`: a login limited to the four job tables;
+  schema changes go through `supabase db push --remote`, never the app; `SUPABASE_URL` + `SUPABASE_SECRET_KEY` for the one-off
   `migrate-to-supabase`). `data/jobs.db` is the old SQLite store, kept only as a backup; `JOBHUNTER_DB=<file>` forces SQLite.
   TLS is verified when `config/supabase-ca.crt` exists (Dashboard > Database > SSL configuration); otherwise encrypted only.
   Never read or print `.env`.

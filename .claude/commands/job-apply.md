@@ -22,7 +22,7 @@ For a company you are unsure about (agency, renamed company), also run `uv run j
   - Comeet: the form is on the page. Scroll or click "Apply" / "Apply for this position" if it is hidden.
   - Lever: add `/apply` to the URL if the form isn't shown.
   - Greenhouse: the form may be inside an iframe. Use the snapshot refs.
-- **Route LinkedIn:** `browser_navigate` to `listing_url` and run the extractor from `.claude/commands/job-hunt.md`.
+- **Route LinkedIn:** `browser_navigate` to `listing_url` and run the extractor from `.claude/commands/job/scan.md` (step 2).
   - `blocked`: stop processing LinkedIn jobs this run and leave them approved.
   - `easy_apply`: `uv run jobhunter mark <id> easy_apply_manual --note "Easy Apply"`. Do not click it.
   - `closed`: `mark <id> closed`.
